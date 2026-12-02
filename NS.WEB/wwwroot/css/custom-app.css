@@ -182,13 +182,6 @@ body .pwa-updater[b-pwa-updater] {
     font-size: 0.8rem !important;
 }
 
-@media (max-width: 599.95px), (max-height: 599.95px) {
-    .custom-title-list {
-        line-height: normal;
-        font-size: 0.7rem !important;
-    }
-}
-
 .chip-no-text svg {
     margin-inline: -4px !important;
 }
