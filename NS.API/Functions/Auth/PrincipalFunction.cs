@@ -2,7 +2,6 @@ using Clerk.BackendAPI;
 using Clerk.BackendAPI.Models.Operations;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using NS.Common.Core.Types;
 using NS.Common.Models.Auth;
 
@@ -146,7 +145,7 @@ public static class PrincipalHelper
     {
         var sdk = new ClerkBackendApi(bearerAuth: ApiStartup.Configurations.ClerkAuth!.SecretKey);
 
-        var request = new GetUserListRequest() { UserId = userIds };
+        var request = new GetUserListRequest() { UserId = userIds, Limit = 100 };
         return await sdk.Users.ListAsync(request);
     }
 }
