@@ -1,4 +1,5 @@
-﻿using NS.WEB.Api.Core;
+﻿using NS.Common.Core.Requests;
+using NS.WEB.Api.Core;
 
 namespace NS.WEB.Api.Modules.Cosmos.Authenticated;
 
@@ -25,6 +26,8 @@ public class TravelHistoryApi(IHttpClientFactory factory) : ApiCosmos<TravelHist
     {
         ArgumentNullException.ThrowIfNull(id);
 
-        return await PostAsync($"travel-history/remove/{id}", null, states: [], cancellationToken);
+        var request = new RemoveRequest() { Param1 = id };
+
+        return await PostAsync($"base/remove/travel-history", request, ApiContext.Default.RemoveRequest, states: [], cancellationToken);
     }
 }

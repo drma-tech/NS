@@ -1,17 +1,15 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using NS.API.Core.Models;
-using NS.API.Functions.Auth;
 using Svix.Exceptions;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace NS.API.Functions.Webhook;
+namespace NS.API.Functions.External;
 
-public class UserWebhookFunction(CosmosMainRepository repo)
+public class UserWebhookFunction(CosmosMainRepository repoMain, CosmosColdRepository repoCold)
 {
     [Function("PostClerkWebhook")]
     public async Task<HttpResponseData> PostClerkWebhook(
@@ -45,7 +43,9 @@ public class UserWebhookFunction(CosmosMainRepository repo)
 
         if (string.Equals(obj?.type, "user.deleted", StringComparison.OrdinalIgnoreCase) && obj?.data?.deleted == true)
         {
-            await PrincipalHelper.DeleteUser(repo, obj.data.id, deleteClerk: false, cancellationToken);
+            await UserService.DeleteUser(repoMain, obj.data.id, deleteClerk: false, cancellationToken);
+            await EventService.DeleteEvents(repoCold, obj.data.id);
+            await LoginService.DeleteLogins(repoCold, obj.data.id);
         }
 
         return await req.CreateResponse(HttpStatusCode.OK, "webhook received", cancellationToken);
@@ -75,6 +75,7 @@ public class UserWebhookFunction(CosmosMainRepository repo)
             ["exp"] = now.AddMinutes(10).ToUnixTimeSeconds(),
         };
 
+        //todo: is it really necessary to include the email in the payload? see also to delete the current users
         payload["email"] = userEmail;
 
         var encodedHeader = ExtensionMethods.SimpleEncrypt(new { alg = "HS256", typ = "JWT" });

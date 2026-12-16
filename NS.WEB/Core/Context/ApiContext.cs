@@ -1,4 +1,5 @@
-﻿using NS.Common.Models.Auth;
+﻿using NS.Common.Core.Requests;
+using NS.Common.Models.Auth;
 using NS.Common.Models.Country;
 using NS.Common.Models.GlobalConflicts;
 using NS.Common.Models.Holiday;
@@ -26,6 +27,7 @@ namespace NS.WEB.Core.Context
     [JsonSerializable(typeof(GlobalConflictsCache))]
     [JsonSerializable(typeof(AllRegions))]
     [JsonSerializable(typeof(AllTaxis))]
+    [JsonSerializable(typeof(RemoveRequest))]
     internal sealed partial class ApiContext : JsonSerializerContext
     {
     }

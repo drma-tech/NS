@@ -1,6 +1,5 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using NS.Common.Core.Types;
 
 namespace NS.API.Functions.Auth;
@@ -15,7 +14,7 @@ public class WishListFunction(CosmosMainRepository repo)
 
         var doc = await repo.ReadItemAsync<WishList>(new MainIdentity(MainType.WishList, userId), cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneDay, CacheMode.Private, cancellationToken);
     }
 
     [Function("WishListAdd")]
@@ -57,25 +56,5 @@ public class WishListFunction(CosmosMainRepository repo)
         dbEntry.AlertsTags = body.AlertsTags;
 
         return await repo.UpsertItemAsync(obj);
-    }
-
-    [Function("WishListRemove")]
-    public async Task<WishList?> WishListRemove(
-        [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "wishlist/remove/{id}")] HttpRequestData req, string id, CancellationToken cancellationToken)
-    {
-        var userId = await req.GetUserIdAsync();
-
-        var obj = await repo.ReadItemAsync<WishList>(new MainIdentity(MainType.WishList, userId), cancellationToken);
-
-        obj ??= new WishList(userId);
-
-        var item = obj.Items.FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
-        if (item != null)
-        {
-            obj.Items.Remove(item);
-            return await repo.UpsertItemAsync(obj);
-        }
-
-        return obj;
     }
 }

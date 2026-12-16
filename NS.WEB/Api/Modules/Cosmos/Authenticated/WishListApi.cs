@@ -1,4 +1,5 @@
-﻿using NS.WEB.Api.Core;
+﻿using NS.Common.Core.Requests;
+using NS.WEB.Api.Core;
 
 namespace NS.WEB.Api.Modules.Cosmos.Authenticated;
 
@@ -25,6 +26,8 @@ public class WishListApi(IHttpClientFactory factory) : ApiCosmos<WishList>(facto
     {
         ArgumentNullException.ThrowIfNull(regionCode);
 
-        return await PostAsync($"wishlist/remove/{regionCode}", null, states: [], cancellationToken);
+        var request = new RemoveRequest() { Param1 = regionCode };
+
+        return await PostAsync($"base/remove/wishlist", request, ApiContext.Default.RemoveRequest, states: [], cancellationToken);
     }
 }

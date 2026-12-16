@@ -1,6 +1,5 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using NS.API.Core.Models;
 using System.Globalization;
 using System.Net;
@@ -27,13 +26,13 @@ public static class HttpRequestDataExtensions
         return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken) ?? throw new NotificationException("The request body is missing.");
     }
 
-    public static async Task<T> GetRequest<T>(this HttpRequestData req, CancellationToken cancellationToken) where T : RequestBase
+    public static async Task<T?> GetRequest<T>(this HttpRequestData req, CancellationToken cancellationToken) where T : RequestBase
     {
         req.Body.Position = 0; //in case of a previous read
-        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken) ?? throw new NotificationException("The request body is missing.");
+        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken);
     }
 
-    public static async Task<HttpResponseData> CreateResponse<T>(this HttpRequestData req, T? doc, TtlCache? maxAge, bool isPublic, CancellationToken cancellationToken) where T : class
+    public static async Task<HttpResponseData> CreateResponse<T>(this HttpRequestData req, T? doc, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken) where T : class
     {
         var response = req.CreateResponse();
 
@@ -47,12 +46,22 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{(isPublic ? "public" : "private")}, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
 
-    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, string? text, TtlCache? maxAge, bool isPublic, CancellationToken cancellationToken)
+    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, string? text, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken)
     {
         var response = req.CreateResponse();
 
@@ -67,12 +76,22 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{(isPublic ? "public" : "private")}, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
 
-    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, Stream? stream, TtlCache? maxAge, bool isPublic, CancellationToken cancellationToken)
+    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, Stream? stream, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken)
     {
         var response = req.CreateResponse();
 
@@ -87,7 +106,17 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{(isPublic ? "public" : "private")}, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
@@ -151,10 +180,9 @@ public static class HttpRequestDataExtensions
         {
             Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={valueCollection[key]}")),
             AppVersion = version,
-            Ip = req.GetUserIP(includePort: false),
         };
 
-        logger.Error(ex, log.Params, log.AppVersion, log.Ip);
+        logger.Error(ex, log.Params, log.AppVersion);
     }
 
     public static void LogWarning(this HttpRequestData req, string? message)
@@ -169,16 +197,15 @@ public static class HttpRequestDataExtensions
             Message = message,
             Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={valueCollection[key]}")),
             AppVersion = version,
-            Ip = req.GetUserIP(includePort: false),
         };
 
-        logger.Warning(log.Message, log.Params, log.AppVersion, log.Ip);
+        logger.Warning(log.Message, log.Params, log.AppVersion);
     }
 
     /// <summary>
     /// Ideally, wait two weeks before forcing a version (this gives most users time to update naturally).
     /// </summary>
-    private static readonly DateOnly MinimumSupportedVersion = new(2026, 08, 31);
+    private static readonly DateOnly MinimumSupportedVersion = new(2026, 12, 09);
 
     public static bool IsOutdated(string? version)
     {

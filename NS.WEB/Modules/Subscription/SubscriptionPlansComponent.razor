@@ -6,16 +6,26 @@
 <MudStack Row="true" Breakpoint="Breakpoint.Xs" Spacing="2" Style="position: relative;">
     <MudCard Outlined="true" Elevation="4">
         <MudCardContent Class="pa-3">
-            <MudText Typo="Typo.subtitle1" Align="Align.Center">@AccountProduct.Basic.GetFieldSettings().Name</MudText>
-            <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary">@Translations.Module.Subscription.Free</MudText>
-            <MudGrid Spacing="1" Justify="Justify.SpaceBetween">
-                <MudItem xs="9">
+            <MudText Typo="Typo.subtitle1" Align="Align.Center">
+                @AccountProduct.Basic.GetFieldSettings().Name
+            </MudText>
+            <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary">
+                @Translations.Module.Subscription.Free
+            </MudText>
+            <MudGrid Spacing="1" Justify="Justify.SpaceBetween" Class="mt-3">
+                <MudItem xs="10">
+                    <MudText>@Translations.Module.Subscription.ExploreContent</MudText>
+                </MudItem>
+                <MudItem>
+                    <MudChip T="string" Icon="@Icons.Material.Filled.CheckCircleOutline" Color="Color.Success" Size="Size.Small" Label="true" Class="chip-no-text" />
+                </MudItem>
+                <MudItem xs="10">
                     <MudText>@Translations.Module.Subscription.NoAds</MudText>
                 </MudItem>
                 <MudItem>
                     <MudChip T="string" Icon="@Icons.Material.Filled.Block" Color="Color.Error" Size="Size.Small" Label="true" Class="chip-no-text" />
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Wishlist</MudText>
                 </MudItem>
                 <MudItem>
@@ -23,7 +33,7 @@
                         <MudText>@AccountProduct.Basic.GetRestrictions().Wishlist.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Travel History</MudText>
                 </MudItem>
                 <MudItem>
@@ -31,7 +41,7 @@
                         <MudText>@AccountProduct.Basic.GetRestrictions().TravelHistory.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Next Destinations</MudText>
                 </MudItem>
                 <MudItem>
@@ -39,7 +49,7 @@
                         <MudText>@AccountProduct.Basic.GetRestrictions().NextDestinations.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Tools</MudText>
                 </MudItem>
                 <MudItem>
@@ -55,16 +65,26 @@
     </MudCard>
     <MudCard Outlined="true" Elevation="4">
         <MudCardContent Class="pa-3">
-            <MudText Typo="Typo.subtitle1" Align="Align.Center">@AccountProduct.Premium.GetFieldSettings().Name</MudText>
-            <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary">@GetPrice(AccountProduct.Premium, Cycle) / @Cycle.GetFieldSettings().Description</MudText>
-            <MudGrid Spacing="1" Justify="Justify.SpaceBetween">
-                <MudItem xs="9">
+            <MudText Typo="Typo.subtitle1" Align="Align.Center">
+                @AccountProduct.Premium.GetFieldSettings().Name
+            </MudText>
+            <MudText Typo="Typo.h6" Align="Align.Center" Color="Color.Secondary">
+                @GetPrice(AccountProduct.Premium, Cycle) / @Cycle.GetFieldSettings().Description
+            </MudText>
+            <MudGrid Spacing="1" Justify="Justify.SpaceBetween" Class="mt-3">
+                <MudItem xs="10">
+                    <MudText>@Translations.Module.Subscription.ExploreContent</MudText>
+                </MudItem>
+                <MudItem>
+                    <MudChip T="string" Icon="@Icons.Material.Filled.CheckCircleOutline" Color="Color.Success" Size="Size.Small" Label="true" Class="chip-no-text" />
+                </MudItem>
+                <MudItem xs="10">
                     <MudText>@Translations.Module.Subscription.NoAds</MudText>
                 </MudItem>
                 <MudItem>
                     <MudChip T="string" Icon="@Icons.Material.Filled.CheckCircleOutline" Color="Color.Success" Size="Size.Small" Label="true" Class="chip-no-text" />
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Wishlist</MudText>
                 </MudItem>
                 <MudItem>
@@ -72,7 +92,7 @@
                         <MudText>@AccountProduct.Premium.GetRestrictions().Wishlist.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Travel History</MudText>
                 </MudItem>
                 <MudItem>
@@ -80,7 +100,7 @@
                         <MudText>@AccountProduct.Premium.GetRestrictions().TravelHistory.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Next Destinations</MudText>
                 </MudItem>
                 <MudItem>
@@ -88,7 +108,7 @@
                         <MudText>@AccountProduct.Premium.GetRestrictions().NextDestinations.ToString()</MudText>
                     </MudChip>
                 </MudItem>
-                <MudItem xs="9">
+                <MudItem xs="10">
                     <MudText>Tools</MudText>
                 </MudItem>
                 <MudItem>

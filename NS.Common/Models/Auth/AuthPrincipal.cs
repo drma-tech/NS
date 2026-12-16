@@ -10,7 +10,7 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
     public string? StripeCustomerId { get; set; }
 
     public ISet<AuthSubscription> Subscriptions { get; set; } = new HashSet<AuthSubscription>();
-    public ISet<EventItem> Events { get; set; } = new HashSet<EventItem>();
+    public ISet<EventItem> Events { get; set; } = new HashSet<EventItem>(); //TODO: REMOVE
 
     public AuthSubscription? GetActiveSubscription()
     {
@@ -81,8 +81,8 @@ public class AuthSubscription : EqualityBase<AuthSubscription>
         return Provider switch
         {
             PaymentProvider.Paddle => Active,
-            PaymentProvider.Microsoft => false,
-            PaymentProvider.Google => false,
+            PaymentProvider.Microsoft => false, //not implemented yet
+            PaymentProvider.Google => false, //not implemented yet
             PaymentProvider.Apple => ExpiresDate.HasValue && ExpiresDate.Value.AddMinutes(5) > DateTimeOffset.UtcNow,
             PaymentProvider.Stripe => Active,
             _ => throw new InvestigationException("invalid provider"),
@@ -90,14 +90,4 @@ public class AuthSubscription : EqualityBase<AuthSubscription>
     }
 
     protected override object?[] EqualityValues => [SubscriptionId, SessionId];
-}
-
-public class EventItem(string? origin, string? description, string? ip) : EqualityBase<EventItem>
-{
-    public string? Origin { get; set; } = origin;
-    public DateTimeOffset Date { get; set; } = DateTimeOffset.UtcNow;
-    public string? Description { get; set; } = description;
-    public string? Ip { get; set; } = ip;
-
-    protected override object?[] EqualityValues => [Origin, Date];
 }

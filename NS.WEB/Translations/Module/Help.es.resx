@@ -129,6 +129,9 @@
   <data name="DarkMode" xml:space="preserve">
     <value>Modo oscuro</value>
   </data>
+  <data name="FaqTitle" xml:space="preserve">
+    <value>Preguntas frecuentes</value>
+  </data>
   <data name="GetTheApp" xml:space="preserve">
     <value>Descarga la aplicación</value>
   </data>

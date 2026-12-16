@@ -1,6 +1,5 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using NS.Common.Core.Types;
 
 namespace NS.API.Functions.Auth;
@@ -15,7 +14,7 @@ public class TravelHistoryFunction(CosmosMainRepository repo)
 
         var doc = await repo.ReadItemAsync<TravelHistory>(new MainIdentity(MainType.TravelHistory, userId), cancellationToken);
 
-        return await req.CreateResponse(doc, TtlCache.OneDay, isPublic: false, cancellationToken);
+        return await req.CreateResponse(doc, TtlCache.OneDay, CacheMode.Private, cancellationToken);
     }
 
     [Function("TravelHistoryAdd")]
@@ -56,25 +55,5 @@ public class TravelHistoryFunction(CosmosMainRepository repo)
         dbEntry.Notes = body.Notes;
 
         return await repo.UpsertItemAsync(obj);
-    }
-
-    [Function("TravelHistoryRemove")]
-    public async Task<TravelHistory?> TravelHistoryRemove(
-        [HttpTrigger(AuthorizationLevel.Anonymous, Method.Post, Route = "travel-history/remove/{id}")] HttpRequestData req, string id, CancellationToken cancellationToken)
-    {
-        var userId = await req.GetUserIdAsync();
-
-        var obj = await repo.ReadItemAsync<TravelHistory>(new MainIdentity(MainType.TravelHistory, userId), cancellationToken);
-
-        obj ??= new TravelHistory(userId);
-
-        var item = obj.Items.FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase));
-        if (item != null)
-        {
-            obj.Items.Remove(item);
-            return await repo.UpsertItemAsync(obj);
-        }
-
-        return obj;
     }
 }

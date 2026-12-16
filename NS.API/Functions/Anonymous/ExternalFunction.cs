@@ -1,9 +1,8 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using NS.API.Core.Auth;
 using System.Net;
 
-namespace NS.API.Functions.Public;
+namespace NS.API.Functions.Anonymous;
 
 public class ExternalFunction(IHttpClientFactory factory)
 {
@@ -26,7 +25,7 @@ public class ExternalFunction(IHttpClientFactory factory)
 
         var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
 
-        return await req.CreateResponse(stream, TtlCache.OneDay, isPublic: true, cancellationToken);
+        return await req.CreateResponse(stream, TtlCache.OneDay, CacheMode.Public, cancellationToken);
     }
 
     [Function("Country")]
@@ -41,14 +40,14 @@ public class ExternalFunction(IHttpClientFactory factory)
             try
             {
                 var result = await client.GetStringAsync($"https://ipinfo.io/{ip}/country", cancellationToken);
-                return await req.CreateResponse(result.Trim().ToLowerInvariant(), TtlCache.OneMinute, isPublic: false, cancellationToken);
+                return await req.CreateResponse(result.Trim().ToLowerInvariant(), TtlCache.OneMinute, CacheMode.Private, cancellationToken);
             }
             catch (Exception)
             {
-                return await req.CreateResponse((string?)null, TtlCache.OneMinute, isPublic: false, cancellationToken);
+                return await req.CreateResponse((string?)null, TtlCache.OneMinute, CacheMode.Private, cancellationToken);
             }
         }
 
-        return await req.CreateResponse((string?)null, TtlCache.OneMinute, isPublic: false, cancellationToken);
+        return await req.CreateResponse((string?)null, TtlCache.OneMinute, CacheMode.Private, cancellationToken);
     }
 }

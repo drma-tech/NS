@@ -4,7 +4,7 @@ using NS.Common.Models.Subscription;
 using Stripe.Checkout;
 using System.Net;
 
-namespace NS.API.Functions.Public;
+namespace NS.API.Functions.Anonymous;
 
 public class PaymentPublicFunction
 {

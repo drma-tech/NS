@@ -97,6 +97,24 @@ namespace NS.WEB.Translations.Module {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Find answers to common questions about {0}, including destination research, personal lists, accounts, subscriptions, privacy, and travel information..
+        /// </summary>
+        internal static string FaqDescription {
+            get {
+                return ResourceManager.GetString("FaqDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FAQ.
+        /// </summary>
+        internal static string FaqTitle {
+            get {
+                return ResourceManager.GetString("FaqTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Get the App.
         /// </summary>
         internal static string GetTheApp {

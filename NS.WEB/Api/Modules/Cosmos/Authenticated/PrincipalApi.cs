@@ -1,3 +1,4 @@
+using NS.Common.Core.Requests;
 using NS.Common.Models.Auth;
 using NS.WEB.Api.Core;
 
@@ -17,21 +18,14 @@ public class PrincipalApi(IHttpClientFactory factory) : ApiCosmos<AuthPrincipal>
         return await PostAsync($"principal/add?platform={platform}&country={country}", obj, states: [], cancellationToken);
     }
 
-    public async Task<AuthPrincipal?> Event(string app, string msg, CancellationToken cancellationToken)
-    {
-        ArgumentNullException.ThrowIfNull(msg);
-
-        return await PostAsync($"principal/event?app={app}&msg={msg}", null, states: [], cancellationToken);
-    }
-
     public async Task Remove(CancellationToken cancellationToken)
     {
-        await DeleteAsync("principal/remove", cancellationToken);
+        await PostAsync("base/remove/principal", cancellationToken);
     }
 
     public async Task RemoveClerk(CancellationToken cancellationToken)
     {
-        await DeleteAsync("principal/remove/clerk", cancellationToken);
+        await PostAsync("base/remove/clerk", cancellationToken);
     }
 
     public async Task<AuthPrincipal?> StripeCustomer(CancellationToken cancellationToken)

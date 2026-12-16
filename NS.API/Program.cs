@@ -103,6 +103,7 @@ static void ConfigureServices(IServiceCollection services)
         services.AddSingleton<CosmosMainRepository>();
         services.AddSingleton<CosmosGroupRepository>();
         services.AddSingleton<CosmosCacheRepository>();
+        services.AddSingleton<CosmosColdRepository>();
 
         //general services
 

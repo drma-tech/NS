@@ -42,10 +42,10 @@ namespace NS.WEB.Modules.Help
         {
             try
             {
+                //todo: change to - ask if users wants to delete anyway, even with  an active subscription, and if yes, cancel the subscription and delete the account
+                //if apple, ask the user to cancel the subscription in the apple store first, then delete the account
                 if (AppStateStatic.Principal == null) return;
 
-                // TODO: Remove this active-subscription check. The deletion request must be accepted independently of subscription cancellation.
-                // TODO: Audit the full deletion lifecycle, including all first-party stores, authentication, third-party processors, billing records, logs, support data, and backups. Retain only records supported by a documented legal basis and retention period.
                 if (AppStateStatic.Principal.GetActiveSubscription() != null)
                 {
                     await DialogService.ShowMessageBoxAsync("You still have an active subscription", "Please cancel your subscription before deleting your profile.");

@@ -6,7 +6,7 @@ using NS.Common.Core.Types;
 using NS.Common.Models.Country;
 using System.Text.Json;
 
-namespace NS.API.Functions.Public;
+namespace NS.API.Functions.Anonymous;
 
 public class RegionFunction(CosmosGroupRepository repo, IDistributedCache distributedCache)
 {
@@ -32,7 +32,7 @@ public class RegionFunction(CosmosGroupRepository repo, IDistributedCache distri
             await SaveCache(model, cacheKey, TtlCache.OneWeek);
         }
 
-        return await req.CreateResponse(model, TtlCache.OneWeek, isPublic: true, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneWeek, CacheMode.Public, cancellationToken);
     }
 
     [Function("SuggestionGet")]
@@ -54,7 +54,7 @@ public class RegionFunction(CosmosGroupRepository repo, IDistributedCache distri
             await SaveCache(model, cacheKey, TtlCache.OneWeek);
         }
 
-        return await req.CreateResponse(model, TtlCache.OneWeek, isPublic: true, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneWeek, CacheMode.Public, cancellationToken);
     }
 
     [Function("SuggestionPost")]
@@ -87,7 +87,7 @@ public class RegionFunction(CosmosGroupRepository repo, IDistributedCache distri
             await SaveCache(model, cacheKey, TtlCache.OneWeek);
         }
 
-        return await req.CreateResponse(model, TtlCache.OneWeek, isPublic: true, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneWeek, CacheMode.Public, cancellationToken);
     }
 
     private async Task SaveCache<TData>(TData? model, string cacheKey, TtlCache ttl) where TData : class
