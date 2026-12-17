@@ -10,7 +10,6 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
     public string? StripeCustomerId { get; set; }
 
     public ISet<AuthSubscription> Subscriptions { get; set; } = new HashSet<AuthSubscription>();
-    public ISet<EventItem> Events { get; set; } = new HashSet<EventItem>(); //TODO: REMOVE
 
     public AuthSubscription? GetActiveSubscription()
     {
