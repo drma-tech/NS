@@ -64,19 +64,19 @@
         创建账户需要电子邮箱地址。根据您使用的功能，我们还可能处理个人资料、已保存目的地、旅行信息以及技术和使用数据。更多详情请参阅<a href=@($"/{Culture}/legal/privacy")>隐私政策</a>。
     </MudExpansionPanel>
     <MudExpansionPanel Text="我可以下载一份个人数据副本吗？" HeaderClass="mud-secondary-text">
-        您可以在<a href=@($"/{Culture}/help")>帮助中心</a>使用 Download Data 选项，下载与账户相关的部分信息。可下载的数据取决于导出功能支持的内容。
+        帮助中心中的 Download Data 功能目前可提供您的账户和订阅记录，以及账户访问历史。当前导出内容不包括愿望清单、旅行历史、下一站目的地列表或与账户关联的服务事件记录。
     </MudExpansionPanel>
     <MudExpansionPanel Text="如何删除账户？" HeaderClass="mud-secondary-text">
-        您可以通过<a href=@($"/{Culture}/help")>帮助中心</a>的账户和支持选项申请删除账户。因法律、会计、安全、防欺诈或争议处理需要，部分信息可能会保留。备份以及第三方独立保存的信息也可能依其保留政策继续保存。
+        您可以通过<a href=@($"/{Culture}/help")>帮助中心</a>或支持渠道申请删除账户。处理删除前，您必须取消所有有效订阅。删除完成后，我们会从系统中移除您的账户资料、已保存的目的地和列表、旅行历史、访问记录及账户关联事件记录。如存在关联的 Stripe 客户记录，我们也会将其删除，并删除您的 Clerk 账户。出于法律、会计、安全、防欺诈或争议解决目的保留的信息及备份可能仍会存在。UserJot 反馈记录和支付服务商持有的记录不会自动删除，并继续受其数据保留政策约束。
     </MudExpansionPanel>
     <MudExpansionPanel Text="删除账户会取消 Premium 订阅吗？" HeaderClass="mud-secondary-text">
-        不会。删除账户不会自动取消有效订阅，也不会停止后续付款。请通过购买时使用的服务商或应用商店另行取消。
+        您必须先取消有效订阅，才能删除账户。当前删除流程不允许在账户仍关联有效订阅时继续操作。请通过购买时使用的服务提供商或平台取消订阅。删除账户本身不会取消订阅，也不会停止未来扣款。
     </MudExpansionPanel>
     <MudExpansionPanel Text="My Next Spot 会出售我的个人信息吗？" HeaderClass="mud-secondary-text">
-        我们不会以收取金钱为条件出售个人信息。我们可能向帮助运营平台、处理付款、提供分析、展示广告或提供其他服务的供应商共享信息。根据适用的隐私法律，向分析或广告服务商披露某些信息可能被视为共享或定向广告。详情和可用选项请参阅<a href=@($"/{Culture}/legal/privacy")>隐私政策</a>。
+        我们不会以金钱交换的方式出售个人信息。为运营平台、提供所请求的功能、处理付款，以及在启用时提供分析、诊断、反馈和广告服务，我们会在必要范围内与服务提供商共享信息。根据某些隐私法律，即使没有金钱交易，向分析或广告服务商披露信息也可能被视为出售、共享，或用于定向及跨场景行为广告。根据您所在地区，您可能有权选择退出某些数据处理。您可以通过<a href=@($"/{Culture}/help")>帮助中心</a>提交隐私请求，或使用<a href=@($"/{Culture}/legal/privacy")>隐私政策</a>中的联系方式联系我们。
     </MudExpansionPanel>
     <MudExpansionPanel Text="平台使用 Cookie 和分析工具吗？" HeaderClass="mud-secondary-text">
-        是的。我们及服务商可能使用 Cookie 和类似技术来支持必要功能、偏好设置、分析、诊断和广告。您可以在浏览器设置中管理 Cookie，但屏蔽 Cookie 可能影响部分功能。详情请参阅<a href=@($"/{Culture}/legal/privacy")>隐私政策</a>。
+        是的。根据平台、地区和所用功能，我们及服务提供商可能使用 Cookie、本地存储、会话存储、脚本及类似技术，用于基本功能、身份验证、偏好设置、分析、诊断、反馈和广告。服务商可能包括 Google Analytics、Microsoft Clarity、Sentry、UserJot、Google AdSense 和 Yandex 广告服务。您可以通过浏览器或设备设置管理存储，但阻止这些技术可能影响部分功能。某些第三方服务还提供独立控制选项。详情请参阅<a href=@($"/{Culture}/legal/privacy")>隐私政策</a>。
     </MudExpansionPanel>
 </MudExpansionPanels>
 <MudExpansionPanels Outlined="true" Elevation="0" Class="@CssHelper.Build().Medium("mb")">
@@ -95,10 +95,10 @@
         价格取决于计费周期、平台、国家/地区和可用的购买选项。确认购买前，应用或订阅页面会显示当前价格。
     </MudExpansionPanel>
     <MudExpansionPanel Text="如何管理或取消订阅？" HeaderClass="mud-secondary-text">
-        请通过购买订阅时使用的服务商或应用商店管理或取消。取消通常会阻止后续续订，但不会自动退还当前计费周期的费用。退款和账单调整遵循服务商政策及您的法定权利。
+        请通过购买时使用的服务提供商或平台管理或取消订阅。网页结账由 Stripe 处理，Apple 平台上的应用内购买由 Apple 处理。取消通常可阻止后续自动续订，但不会自动退还当前计费周期费用。退款和账单调整受服务提供商政策及您依法享有的强制性权利约束。
     </MudExpansionPanel>
     <MudExpansionPanel Text="付款如何处理？" HeaderClass="mud-secondary-text">
-        根据平台和可用情况，付款可能由 Stripe、Apple App Store、Google Play 或 Microsoft Store 处理。我们会接收管理方案所需的订阅信息，例如服务商、产品、状态、日期和交易参考信息。若您直接向服务商或商店输入付款信息，我们不会收到完整的银行卡信息。
+        网页购买由 Stripe 处理，Apple 平台上的应用内购买由 Apple 处理。我们会接收管理订阅所需的信息，例如服务商、产品、状态、日期和交易参考信息。对于 Stripe 结账，我们会发送您的电子邮件地址和显示名称以创建账单客户。对于 Apple 购买，收据数据会发送至我们的服务进行验证，并可能与订阅信息一并存储。我们的应用数据库不会存储完整的支付卡信息。
     </MudExpansionPanel>
 </MudExpansionPanels>
 <MudExpansionPanels Outlined="true" Elevation="0" Class="@CssHelper.Build().Medium("mb")">
