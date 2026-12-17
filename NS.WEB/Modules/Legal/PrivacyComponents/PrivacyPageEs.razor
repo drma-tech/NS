@@ -4,7 +4,13 @@
 </div>
 <div class="support-section">
     <h2>1. Información que recopilamos</h2>
-    <p><b>Cuenta:</b> correo electrónico, nombre, identificadores y registros de autenticación, incluidos datos de Clerk o Microsoft. <b>Perfil:</b> nacionalidad, país emisor del pasaporte, destinos, intereses y preferencias. <b>Contenido:</b> listas de deseos, próximos destinos, historial de viajes, destinos guardados, notas y comparaciones. <b>Datos técnicos:</b> IP, ubicación aproximada derivada de la red, dispositivo, navegador, sistema, versión, plataforma, idioma, páginas, interacciones, horarios, diagnósticos y errores. También tratamos mensajes de soporte, comentarios y datos de suscripción, como proveedor, plan, estado, fechas y referencias de transacción. Los proveedores de pago tratan los datos según sus políticas. Parte de la información pública puede consultarse sin cuenta; las funciones personales requieren autenticación.</p>
+    <p><b>Cuenta y autenticación.</b> Clerk gestiona el registro y el inicio de sesión. Cuando inicia sesión, recibimos un identificador de cuenta emitido por Clerk y podemos recibir su dirección de correo electrónico y nombre visible mediante el token de autenticación. Utilizamos el identificador para asociar su información con la cuenta. No almacenamos direcciones de correo electrónico en la base de datos de nuestra aplicación.</p>
+    <p><b>Perfil e información de viaje.</b> Cuando utiliza las funciones de la cuenta, tratamos la información que proporciona sobre usted y sus preferencias de viaje, como nacionalidad, país emisor del pasaporte, intereses, destinos preferidos, preferencias de estilo de vida y ajustes del perfil.</p>
+    <p><b>Contenido guardado y actividad.</b> Tratamos la información que crea o guarda, como listas de deseos, próximos destinos, historial de viajes, destinos guardados, notas personales, comparaciones y preferencias. Esto le permite acceder a su información en distintas sesiones.</p>
+    <p><b>Información del dispositivo y de uso.</b> Nosotros y nuestros proveedores podemos tratar su dirección IP, país, plataforma, navegador y tipo de dispositivo, sistema operativo, versión de la aplicación, idioma, páginas visitadas, interacciones, marcas de tiempo e información de diagnóstico. Los registros de acceso a la cuenta pueden incluir la fecha y hora, plataforma, dirección IP y país. Utilizamos información del país basada en la IP para funciones regionales y de seguridad.</p>
+    <p><b>Comunicaciones y comentarios.</b> Si contacta con soporte, envía comentarios o sugiere una función, tratamos la información y los mensajes que proporciona. Cuando utiliza la integración de comentarios de UserJot con la sesión iniciada, compartimos con UserJot su identificador de cuenta y dirección de correo electrónico. La plataforma y la versión de la aplicación también pueden asociarse a sus comentarios.</p>
+    <p><b>Información de suscripción.</b> Si compra una suscripción, tratamos la información necesaria para gestionar el acceso y la facturación, como el proveedor de pago, plan, estado de la suscripción, fechas relevantes, referencias de cliente y transacción e identificadores de suscripción. Para el pago web con Stripe, enviamos su dirección de correo electrónico y nombre visible a Stripe para crear un cliente de facturación. Para las compras dentro de la aplicación en Apple, enviamos el recibo de compra a Apple para su verificación y almacenamos el recibo y la información de suscripción relacionada.</p>
+    <p>Parte de la información sobre destinos está disponible sin una cuenta. Las funciones vinculadas a la cuenta, incluido guardar información personal y gestionar listas de viaje, requieren iniciar sesión.</p>
 </div>
 <div class="support-section">
     <h2>2. Cómo utilizamos la información</h2>
@@ -20,11 +26,33 @@
 </div>
 <div class="support-section">
     <h2>5. Analítica, diagnóstico, comentarios y publicidad</h2>
-    <p><b>Google Analytics</b> ayuda a comprender el uso del sitio; <b>Microsoft Clarity</b> analiza interacciones y navegación; <b>Sentry</b> detecta y diagnostica errores; <b>UserJot</b> recibe comentarios y sugerencias, que pueden asociarse a la cuenta; <b>Google AdSense y servicios publicitarios de Yandex</b> pueden mostrar y medir anuncios. Estos proveedores y socios pueden utilizar cookies y tratar datos del dispositivo, navegador y actividad publicitaria. Los controles y anuncios varían según ubicación, ley y configuración. Consulte sus políticas.</p>
+    <p>Según la plataforma, región y funciones que utilice, podemos usar:</p>
+    <ul>
+        <li><b>Google Analytics</b> para comprender cómo los visitantes utilizan el sitio web y qué páginas o funciones consultan.</li>
+        <li><b>Microsoft Clarity</b> para comprender cómo interactúan los visitantes con el sitio web, incluida la navegación y las interacciones con las páginas.</li>
+        <li><b>Sentry</b> para detectar errores y diagnosticar problemas técnicos. Los informes de diagnóstico pueden incluir detalles del error e información relevante del navegador, dispositivo, sistema operativo, versión de la aplicación, plataforma y autenticación.</li>
+        <li><b>UserJot</b> para recibir comentarios y sugerencias de funciones. Cuando se utiliza la integración de identidad con la sesión iniciada, compartimos con UserJot su identificador de cuenta y dirección de correo electrónico.</li>
+        <li><b>Google AdSense y los servicios publicitarios de Yandex</b> para mostrar y medir anuncios cuando estén habilitados. Estos proveedores y sus socios pueden tratar información del dispositivo, navegador y publicidad. Los controles disponibles pueden depender de su ubicación, la legislación aplicable y los ajustes del proveedor.</li>
+    </ul>
+    <p>Estos proveedores pueden tratar información conforme a sus propias políticas de privacidad. Consulte sus políticas y ajustes para obtener más información sobre sus prácticas y las opciones disponibles.</p>
 </div>
 <div class="support-section">
     <h2>6. Cómo compartimos la información</h2>
-    <p>No vendemos datos personales a cambio de dinero. Compartimos lo necesario para operar, prestar, mantener, proteger y mejorar la plataforma, procesar transacciones y cumplir la ley. Los destinatarios pueden incluir Clerk y Microsoft (autenticación); Microsoft Azure y Azure Cosmos DB (infraestructura y base de datos); Google Analytics, Microsoft Clarity y Sentry (analítica y diagnóstico); UserJot (comentarios); Google AdSense y Yandex (publicidad); Paddle, Stripe, Apple App Store, Google Play y Microsoft Store (pagos); ZeptoMail (correo); RapidAPI, ParseHub, Sherpa y MapTiler (datos, mapas y contenido). Para atender solicitudes pueden enviarse términos de búsqueda, identificadores de destinos, idioma o región. Algunas leyes consideran ciertas divulgaciones a proveedores de analítica o publicidad como venta, intercambio o publicidad dirigida, incluso sin pago. Cuando corresponda, puede excluirse. También podemos divulgar datos por obligación legal, seguridad, prevención del fraude, defensa de derechos u operaciones corporativas.</p>
+    <p>No vendemos información personal a cambio de dinero. Compartimos información únicamente cuando es necesario para operar la plataforma, proporcionar las funciones que solicita, procesar transacciones, proteger el servicio o cumplir obligaciones legales.</p>
+    <p>Según las funciones que utilice, la información puede compartirse con:</p>
+    <ul>
+        <li><b>Clerk</b>, proveedor de autenticación de cuentas, para el registro y el inicio de sesión.</li>
+        <li><b>Microsoft Azure y Azure Cosmos DB</b>, servicios de infraestructura en la nube y base de datos utilizados para alojar la plataforma y almacenar datos de la aplicación.</li>
+        <li><b>Google Analytics, Microsoft Clarity y Sentry</b>, servicios de analítica y diagnóstico utilizados para comprender el uso y solucionar problemas técnicos.</li>
+        <li><b>UserJot</b>, servicio de comentarios utilizado para recibir sugerencias y solicitudes de funciones. La integración con la sesión iniciada puede compartir su identificador de cuenta y dirección de correo electrónico.</li>
+        <li><b>Google AdSense y los servicios publicitarios de Yandex</b>, y sus socios correspondientes, cuando la publicidad esté habilitada.</li>
+        <li><b>Stripe</b>, procesador de pagos en línea utilizado para el pago web, y <b>Apple</b>, que procesa las compras dentro de la aplicación en plataformas Apple.</li>
+        <li><b>ZeptoMail</b>, servicio de envío de correo electrónico utilizado para enviar mensajes relacionados con la cuenta.</li>
+        <li><b>ipinfo</b>, servicio de consulta de IP utilizado para determinar el país asociado a una conexión.</li>
+        <li><b>RapidAPI, ParseHub, Sherpa y MapTiler</b>, servicios externos de datos, mapas y contenido utilizados para obtener información sobre destinos y recursos cartográficos.</li>
+    </ul>
+    <p>Ciertas divulgaciones a proveedores de analítica o publicidad pueden considerarse venta, intercambio o uso para publicidad dirigida o publicidad comportamental entre contextos conforme a algunas leyes de privacidad, incluso sin intercambio de dinero. Cuando corresponda, puede tener derecho a excluirse de ese tratamiento. Puede enviar una solicitud de privacidad mediante el Centro de Ayuda o los datos de contacto indicados abajo.</p>
+    <p>También podemos divulgar información para cumplir la ley, responder a solicitudes legales, proteger a los usuarios o al público, investigar sospechas de fraude o problemas de seguridad, o defender nuestros derechos. Si nuestra empresa participa en una fusión, adquisición, reestructuración o venta de activos, la información puede transferirse como parte de esa operación, conforme a la legislación aplicable.</p>
 </div>
 <div class="support-section">
     <h2>7. Información sobre destinos y servicios de terceros</h2>
@@ -32,11 +60,17 @@
 </div>
 <div class="support-section">
     <h2>8. Suscripciones y pagos</h2>
-    <p>Los planes, precios, periodos, monedas y métodos de pago varían según país, dispositivo, plataforma y disponibilidad. Las compras pueden ser procesadas por Paddle, Stripe, Apple, Google Play o Microsoft Store. Recibimos los datos necesarios para administrar el plan, como proveedor, producto, estado, fechas y referencias. Si introduce los datos directamente en el proveedor o tienda, no recibimos los datos completos de la tarjeta mediante ese flujo. Eliminar la cuenta no cancela la suscripción ni detiene futuros cargos. Cancele mediante el proveedor o tienda de compra. Podemos conservar registros limitados por ley, contabilidad, disputas, prevención del fraude y administración del servicio.</p>
+    <p>Los planes, precios, periodos de facturación, monedas y métodos de pago pueden variar según el país, dispositivo, plataforma y disponibilidad. El pago web se procesa mediante Stripe. Las compras dentro de la aplicación en plataformas Apple se procesan mediante Apple.</p>
+    <p>Recibimos la información de suscripción necesaria para proporcionar su plan y gestionar el acceso. Para el pago web con Stripe, enviamos su dirección de correo electrónico y nombre visible a Stripe al crear un cliente de facturación. En las compras dentro de la aplicación en Apple, el recibo de compra se envía a Apple para su verificación y se almacena junto con la información de suscripción relacionada. Cuando los datos de pago se introducen directamente en Stripe o Apple, no recibimos los datos completos de la tarjeta mediante ese flujo de transacción. Cada proveedor trata la información de pago conforme a su propia política de privacidad.</p>
+    <p>Eliminar su cuenta de My Next Spot y cancelar una suscripción son acciones distintas. Actualmente, el Centro de Ayuda exige cancelar cualquier suscripción activa asociada a la cuenta antes de poder solicitar su eliminación. La eliminación de la cuenta no cancela por sí misma una suscripción ni detiene futuros cargos. Los proveedores de pago pueden conservar registros de transacciones y contabilidad conforme a sus políticas y obligaciones legales.</p>
 </div>
 <div class="support-section">
-    <h2>9. Conservación y eliminación de la cuenta</h2>
-    <p>Conservamos datos durante el tiempo necesario para prestar la plataforma, mantener la cuenta y el contenido, cumplir esta Política y obligaciones legales, resolver disputas y proteger los servicios. Puede solicitar la eliminación desde el Centro de Ayuda o contactándonos. Verificaremos la solicitud y eliminaremos o anonimizaremos los datos que no debamos conservar. Ciertos registros pueden mantenerse por obligaciones legales, contabilidad, transacciones, prevención del fraude, seguridad o defensa de derechos. Las copias de respaldo pueden permanecer hasta finalizar el ciclo correspondiente. Los datos conservados por terceros se rigen por sus políticas. Download Data en el Centro de Ayuda permite descargar ciertos datos según las funciones admitidas.</p>
+    <h2>9. Conservación de datos y eliminación de la cuenta</h2>
+    <p>Conservamos la información personal durante el tiempo razonablemente necesario para prestar la plataforma, mantener su cuenta y contenido guardado, cumplir los fines descritos en esta Política, atender obligaciones legales, resolver disputas y proteger nuestros servicios.</p>
+    <p>Los registros de acceso a la cuenta pueden incluir la fecha y hora del acceso, plataforma, dirección IP y país. Conservamos los registros de acceso de los seis meses anteriores. Los eventos de servicio vinculados a la cuenta, como el registro y las operaciones de suscripción o pago, pueden incluir la fecha del evento, proveedor u origen, descripción, referencias de suscripción y dirección IP. Actualmente, estos registros de eventos no tienen un periodo de conservación automática independiente y se eliminan como parte de la eliminación de la cuenta.</p>
+    <p>Puede solicitar la eliminación de la cuenta mediante el Centro de Ayuda o contactándonos. Actualmente, el Centro de Ayuda impide eliminar la cuenta mientras exista una suscripción activa asociada, por lo que primero debe cancelarla. Cuando se procesa la eliminación, quitamos de nuestros sistemas el registro de la cuenta, las listas de deseos guardadas, el historial de viajes, las listas de próximos destinos, los registros de acceso y los registros de eventos vinculados a la cuenta. También eliminamos el registro de cliente asociado en Stripe, si existe, y la cuenta asociada en Clerk. Los comentarios y registros de identidad de UserJot no se eliminan automáticamente como parte de este proceso y siguen sujetos a las políticas de conservación de UserJot. Los proveedores de pago pueden conservar registros de transacciones de forma independiente conforme a sus políticas o requisitos legales.</p>
+    <p>Podemos conservar información cuando sea necesario para cumplir obligaciones legales o reglamentarias, mantener registros contables, prevenir fraudes, proteger la seguridad o establecer, ejercer o defender reclamaciones legales.</p>
+    <p>La función Download Data del Centro de Ayuda proporciona actualmente el registro de cuenta y suscripción, así como el historial de acceso a la cuenta. Actualmente no incluye las listas de deseos almacenadas por separado, el historial de viajes, las listas de próximos destinos ni los registros de eventos de servicio vinculados a la cuenta.</p>
 </div>
 <div class="support-section">
     <h2>10. Sus derechos y opciones de privacidad</h2>
@@ -52,7 +86,8 @@
 </div>
 <div class="support-section">
     <h2>13. Seguridad y transferencias internacionales</h2>
-    <p>Aplicamos medidas técnicas y organizativas razonables contra el acceso no autorizado, pérdida, uso indebido, alteración o divulgación, incluidos controles de acceso, comunicaciones seguras y protecciones de proveedores. Ningún método es totalmente seguro. DRMA Tech está establecida en Estonia. Los proveedores pueden tratar datos en el Espacio Económico Europeo, Estados Unidos, Brasil y otros países donde operan. Cuando la ley lo exige, las transferencias internacionales utilizan mecanismos y garantías adecuados.</p>
+    <p>La privacidad es una parte importante de cómo diseñamos y mejoramos My Next Spot. Nuestro objetivo es recopilar y utilizar información personal únicamente cuando sea necesario para prestar nuestros servicios y las funciones que usted decide utilizar. Adoptamos medidas técnicas y organizativas razonables para proteger la información frente al acceso no autorizado, pérdida, uso indebido, alteración o divulgación. Ningún servicio en línea puede garantizar una seguridad completa.</p>
+    <p>DRMA Tech está establecida en Estonia. Nuestros proveedores de servicios pueden tratar información en el Espacio Económico Europeo, Estados Unidos, Brasil y otros países donde operan o mantienen infraestructura. Cuando la ley lo exige, las transferencias internacionales están protegidas mediante mecanismos legales de transferencia y garantías adecuadas.</p>
 </div>
 <div class="support-section">
     <h2>14. Cambios en esta Política</h2>
@@ -63,7 +98,7 @@
     <p>Para preguntas o para ejercer sus derechos, escriba a <a href="mailto:support@my-next-spot.com">support@my-next-spot.com</a> o utilice el <a href=@($"/{Culture}/help")>Centro de Ayuda</a>. My Next Spot es operado por DRMA Tech (Delivering Reliable Modern Apps Tech OÜ). Consultas generales: <a href="mailto:contact@drma-tech.com">contact@drma-tech.com</a>.</p>
 </div>
 <div class="support-footer">
-    <p>Última actualización: 11 de noviembre de 2026</p>
+    <p>Última actualización: 17 de diciembre de 2026</p>
     <p>Para conocer las condiciones de uso de la plataforma, consulte los <a href=@($"/{Culture}/legal/terms")>Términos de Uso</a>.</p>
 </div>
 
