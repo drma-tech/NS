@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using MudBlazor;
 using NS.Common.Models.Country;
 using NS.WEB.Modules.Profile;
@@ -24,6 +25,7 @@ namespace NS.WEB.Modules.Country
         public string? Country { get; set; }
 
         private static bool IsDesktop => AppStateStatic.Breakpoint > Breakpoint.Xs;
+        private bool? blockedCache;
 
         protected override async Task LoadStaticDataAsync()
         {
@@ -54,6 +56,13 @@ namespace NS.WEB.Modules.Country
         protected override async Task LoadAuthenticatedDataAsync(CancellationToken token)
         {
             WishList = await WishListApi.Get(states: [], token);
+        }
+
+        protected override async Task<bool> LoadInteropDataAsync(IJSRuntime JsRuntime)
+        {
+            blockedCache = await JsRuntime.InvokeAsync<bool?>("eval", Cts.Token, "window.isAdBlocked");
+
+            return true;
         }
 
         public static Color GetColorRisk(Level? level)
